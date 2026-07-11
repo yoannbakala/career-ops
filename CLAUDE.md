@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Career-Ops -- AI Job Search Pipeline
 
 ## Origin
@@ -305,9 +309,31 @@ Default modes are in `modes/` (English). Additional language-specific modes are 
 - **Support**: help questions go to Discord/Discussions, not issues (see `SUPPORT.md`)
 - **Discord**: https://discord.gg/8pRpHETxa4
 
+## Development & Testing
+
+```bash
+npm install                              # Install dependencies
+npx playwright install chromium          # Required for PDF generation
+npm run doctor                           # Validate full setup
+
+# Run the test suite locally (same 63+ checks as CI)
+node test-all.mjs
+
+# Pipeline health checks
+npm run verify                           # Pipeline integrity
+npm run normalize                        # Fix status aliases
+npm run dedup                            # Remove duplicate tracker entries
+npm run merge                            # Merge batch tracker additions
+npm run sync-check                       # CV config validation
+
+# Dashboard TUI (Go — standalone module in dashboard/)
+cd dashboard && go build -o career-dashboard . && ./career-dashboard --path ..
+```
+
 ## Stack and Conventions
 
 - Node.js (mjs modules), Playwright (PDF + scraping), YAML (config), HTML/CSS (template), Markdown (data), Canva MCP (optional visual CV)
+- Dashboard is a standalone Go module in `dashboard/` (Bubble Tea + Lipgloss, Catppuccin Mocha theme)
 - Scripts in `.mjs`, configuration in YAML
 - Output in `output/` (gitignored), Reports in `reports/`
 - JDs in `jds/` (referenced as `local:jds/{file}` in pipeline.md)
